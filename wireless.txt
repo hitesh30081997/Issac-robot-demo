@@ -1,0 +1,17 @@
+Expression 'paInvalidSampleRate' failed in '/home/conda/feedstock_root/build_artifacts/portaudio_1730363929490/work/src/hostapi/alsa/pa_linux_alsa.c', line: 2050
+Expression 'PaAlsaStreamComponent_InitialConfigure( &self->capture, inParams, self->primeBuffers, hwParamsCapture, &realSr )' failed in '/home/conda/feedstock_root/build_artifacts/portaudio_1730363929490/work/src/hostapi/alsa/pa_linux_alsa.c', line: 2721
+Expression 'PaAlsaStream_Configure( stream, inputParameters, outputParameters, sampleRate, framesPerBuffer, &inputLatency, &outputLatency, &hostBufferSizeMode )' failed in '/home/conda/feedstock_root/build_artifacts/portaudio_1730363929490/work/src/hostapi/alsa/pa_linux_alsa.c', line: 2845
+Traceback (most recent call last):
+  File "/home/common/Downloads/robislu_franka_demo_wireless/robislu_demo/laptop/laptop_mic_client.py", line 153, in <module>
+    main()
+  File "/home/common/Downloads/robislu_franka_demo_wireless/robislu_demo/laptop/laptop_mic_client.py", line 139, in main
+    wav = record_utterance(a.mic_sr, a.mic_device, a.vad_threshold, a.silence_seconds,
+  File "/home/common/Downloads/robislu_franka_demo_wireless/robislu_demo/laptop/../common/audio_capture.py", line 53, in record_utterance
+    with sd.InputStream(samplerate=mic_sr, channels=1, dtype="float32", blocksize=block, device=dev) as st:
+  File "/home/common/miniconda3/envs/cardio_care_ai/lib/python3.10/site-packages/sounddevice.py", line 1457, in __init__
+    _StreamBase.__init__(self, kind='input', wrap_callback='array',
+  File "/home/common/miniconda3/envs/cardio_care_ai/lib/python3.10/site-packages/sounddevice.py", line 914, in __init__
+    _check(_lib.Pa_OpenStream(self._ptr, iparameters, oparameters,
+  File "/home/common/miniconda3/envs/cardio_care_ai/lib/python3.10/site-packages/sounddevice.py", line 2838, in _check
+    raise PortAudioError(errormsg, err)
+sounddevice.PortAudioError: Error opening InputStream: Invalid sample rate [PaErrorCode -9997]
